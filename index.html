@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Single Test – Gothic Art: Architecture, Sculpture and Painting</title>
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+            "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 0% 0%, #38bdf8 0, transparent 45%),
+                    radial-gradient(circle at 100% 100%, #a855f7 0, transparent 45%),
+                    radial-gradient(circle at 0% 100%, #22c55e 0, transparent 40%),
+                    #020617;
+        color: #0f172a;
+    }
+
+    .shell {
+        width: 100%;
+        max-width: 900px;
+        padding: 20px;
+    }
+
+    .card {
+        position: relative;
+        background: rgba(15, 23, 42, 0.82);
+        border-radius: 24px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 22px 60px rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        backdrop-filter: blur(18px);
+        color: #e5e7eb;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.18), transparent 55%);
+        opacity: 0.9;
+        pointer-events: none;
+    }
+
+    .card-inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    h1 {
+        margin: 0 0 3px;
+        text-align: center;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        color: #f9fafb;
+    }
+
+    .tagline {
+        text-align:center;
+        font-size:0.9rem;
+        color:#9ca3af;
+        margin-bottom:16px;
+    }
+
+    .pill-row {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:8px;
+        margin-bottom:14px;
+        font-size:0.8rem;
+        color:#9ca3af;
+    }
+    .pill {
+        padding:5px 11px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.6);
+        background:rgba(15,23,42,0.8);
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+    }
+    .pill span.dot {
+        display:inline-block;
+        width:7px;
+        height:7px;
+        border-radius:50%;
+        background:#22c55e;
+    }
+
+    .progress-wrap { margin-bottom:10px; }
+    .progress-bar-bg {
+        width:100%;
+        height:9px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(55,65,81,0.9);
+        overflow:hidden;
+    }
+    .progress-bar-fill {
+        height:100%;
+        width:0%;
+        border-radius:999px;
+        background:linear-gradient(90deg,#22c55e,#38bdf8,#a855f7);
+        box-shadow:0 0 8px rgba(56,189,248,0.8);
+        transition:width 0.28s ease;
+    }
+    .progress-label {
+        margin-top:4px;
+        font-size:0.78rem;
+        text-align:right;
+        color:#9ca3af;
+    }
+
+    .question-block { margin-top:12px; }
+
+    .question-text { 
+        margin-bottom:12px;
+        font-size:1.02rem;
+        font-weight:600;
+        color:#e5e7eb;
+    }
+
+    .options { margin-top:10px; }
+
+    .option {
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.5);
+        padding:9px 11px 8px;
+        margin-bottom:8px;
+        display:flex;
+        align-items:flex-start;
+        gap:8px;
+        cursor:pointer;
+        background:radial-gradient(circle at 0 0,rgba(148,163,184,0.18),transparent 60%);
+        transition:border-color 0.15s ease,transform 0.05s ease,background 0.15s ease;
+    }
+    .option:hover {
+        border-color:#38bdf8;
+        transform:translateY(-1px);
+        background:radial-gradient(circle at 0 0,rgba(56,189,248,0.22),transparent 65%);
+    }
+    .option input {
+        margin-top:4px;
+        accent-color:#38bdf8;
+        cursor:pointer;
+    }
+    .option-text { font-size:0.95rem; color:#e5e7eb; }
+
+    .short-answer {
+        width:100%;
+        margin-top:8px;
+        padding:10px 12px;
+        border-radius:14px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:rgba(15,23,42,0.8);
+        color:#e5e7eb;
+        font-size:0.97rem;
+        outline:none;
+        transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
+    }
+    .short-answer::placeholder { color:#6b7280; }
+    .short-answer:focus {
+        border-color:#38bdf8;
+        box-shadow:0 0 0 1px rgba(56,189,248,0.55);
+        background:rgba(15,23,42,0.95);
+    }
+
+    .nav-row {
+        margin-top:18px;
+        display:flex;
+        justify-content:space-between;
+        gap:8px;
+    }
+
+    .btn {
+        border-radius:999px;
+        border:none;
+        padding:9px 18px;
+        font-size:0.92rem;
+        font-weight:500;
+        cursor:pointer;
+        display:inline-flex;
+        align-items:center;
+        gap:6px;
+        transition:transform 0.07s ease,box-shadow 0.2s ease,background 0.15s ease,color 0.15s ease;
+        white-space:nowrap;
+    }
+
+    .btn-primary {
+        background:linear-gradient(135deg,#38bdf8,#6366f1);
+        color:#0f172a;
+        box-shadow:0 14px 30px rgba(56,189,248,0.45);
+    }
+    .btn-primary:hover {
+        transform:translateY(-1px);
+        box-shadow:0 18px 40px rgba(56,189,248,0.6);
+        background:linear-gradient(135deg,#22c55e,#6366f1);
+    }
+
+    .btn-ghost {
+        background:transparent;
+        color:#e5e7eb;
+        border:1px solid rgba(148,163,184,0.7);
+    }
+    .btn-ghost:hover {
+        background:rgba(15,23,42,0.85);
+        transform:translateY(-1px);
+    }
+
+    .btn:disabled {
+        opacity:0.4;
+        cursor:default;
+        transform:none;
+        box-shadow:none;
+    }
+
+    .hint {
+        margin-top:6px;
+        font-size:0.78rem;
+        color:#9ca3af;
+    }
+
+    .hidden { display:none; }
+
+    #result-card h2 { font-size:1.3rem; }
+
+    .summary {
+        margin-top:10px;
+        font-size:0.96rem;
+        color:#e5e7eb;
+    }
+    .summary strong { color:#a5b4fc; }
+
+    .list-fails {
+        margin-top:12px;
+        max-height:220px;
+        overflow-y:auto;
+        padding-right:6px;
+        font-size:0.9rem;
+        color:#e5e7eb;
+    }
+    .list-fails li {
+        margin-bottom:8px;
+        padding-bottom:6px;
+        border-bottom:1px dashed rgba(148,163,184,0.45);
+    }
+
+    .retry-row {
+        margin-top:16px;
+        text-align:center;
+    }
+
+    @media (max-width:640px){
+        .card{padding:18px 16px 16px;border-radius:18px;}
+        h1{font-size:1.2rem;}
+        .nav-row{flex-direction:column-reverse;}
+        .btn{width:100%;justify-content:center;}
+        .progress-label{text-align:left;}
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+
+    <!-- TEST CARD -->
+    <div id="test-card" class="card">
+        <div class="card-inner">
+            <h1>Single Test · Gothic Art: Architecture, Sculpture and Painting</h1>
+            <div class="tagline">Unit 3 · Geography and History · 2nd Year ESO</div>
+
+            <div class="pill-row">
+                <div class="pill">
+                    <span class="dot"></span>
+                    <span>Blocks 7 and 8</span>
+                </div>
+                <div class="pill">
+                    <span>Practice mode</span>
+                </div>
+            </div>
+
+            <div class="progress-wrap">
+                <div class="progress-bar-bg">
+                    <div id="progress-bar" class="progress-bar-fill"></div>
+                </div>
+                <div id="progress-label" class="progress-label"></div>
+            </div>
+
+            <div id="question-container" class="question-block"></div>
+        </div>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div id="result-card" class="card hidden">
+        <div class="card-inner" id="result-content"></div>
+    </div>
+</div>
+
+<script>
+// -------------------------------------------------
+// COMBINED QUESTIONS TESTS 7 and 8 (ENGLISH VERSION)
+// -------------------------------------------------
+const preguntas = [
+    // ====== TEST 7 – Gothic Art, an Urban Style (15) ======
+    {
+        tipo: "multi",
+        texto: "In what context did Gothic cathedrals emerge?",
+        opciones: [
+            "In isolated rural areas",
+            "In expanding cities with growing economies",
+            "In monasteries far from the cities"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What is the typical architectural element of Gothic art?",
+        opciones: [
+            "The semicircular arch",
+            "The pointed (ogival) arch",
+            "The flat wooden ceiling"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which structure makes it possible to raise the height of the naves?",
+        opciones: [
+            "The Romanesque barrel vault",
+            "The rib vault",
+            "The flat-lintel roof"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What was the function of flying buttresses and buttresses?",
+        opciones: [
+            "To support the walls and divert the thrust of the vaults",
+            "To decorate only the main façade",
+            "To hold the bells"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What feature defines the interior of Gothic cathedrals?",
+        opciones: [
+            "Darkness and walls with almost no windows",
+            "A lot of light thanks to large stained-glass windows",
+            "Very low wooden ceilings"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What were Gothic stained-glass windows?",
+        opciones: [
+            "Paintings on wooden panels",
+            "Coloured glass with religious and historical scenes",
+            "Flat glass ceilings"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Where were the most important sculptures placed in Gothic cathedrals?",
+        opciones: [
+            "On the portals and entrance porches",
+            "Only inside the altar area",
+            "In the cellars"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What were Gothic sculpted figures like compared with Romanesque ones?",
+        opciones: [
+            "More rigid and geometric",
+            "More elongated and expressive",
+            "Completely abstract"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which themes predominated in Gothic painting?",
+        opciones: [
+            "Religious scenes and scenes of everyday life",
+            "Only landscapes without people",
+            "Exclusively military scenes"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the relationship between Gothic cathedrals and the city?",
+        opciones: [
+            "They were the religious centre and symbol of civic pride",
+            "They served only as warehouses",
+            "They were military fortresses without any religious function"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the artistic style that followed Romanesque art in the cities.",
+        respuesta: "Gothic"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the type of arch typical of Gothic art.",
+        respuesta: "pointed arch"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the structure that supports the vaults from the outside.",
+        respuesta: "flying buttress"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the coloured windows with religious scenes.",
+        respuesta: "stained-glass windows"
+    },
+    {
+        tipo: "corta",
+        texto: "What is the name of the Gothic vault made up of intersecting ribs?",
+        respuesta: "rib vault"
+    },
+
+    // ====== TEST 8 – Sculpture and Painting in Gothic Art (15) ======
+    {
+        tipo: "multi",
+        texto: "What did Gothic sculpture seek compared with Romanesque sculpture?",
+        opciones: [
+            "More rigidity and lack of movement",
+            "More humanity, movement and natural gestures",
+            "To eliminate human figures and leave only decoration"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What is typical of the garments in Gothic sculpture?",
+        opciones: [
+            "Smooth tunics without folds",
+            "Very schematic and straight folds",
+            "More realistic and carefully worked folds"
+        ],
+        correcta: 2
+    },
+    {
+        tipo: "multi",
+        texto: "What did polychromy add to Gothic sculptures?",
+        opciones: [
+            "More realism and liveliness to the figures",
+            "It made them invisible from afar",
+            "It only served to mark mistakes"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the main subject matter of Gothic sculpture?",
+        opciones: [
+            "Sports scenes",
+            "Mostly religious themes",
+            "Landscapes without people"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What type of sculpture especially decorated portals and façades?",
+        opciones: [
+            "Portals with figures on jambs and archivolts",
+            "Small figures hidden in basements",
+            "Sculptures only inside houses"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "What was the function of gargoyles in Gothic architecture?",
+        opciones: [
+            "They were just ornaments without any function",
+            "They served as spouts to carry away rainwater",
+            "They were movable bell towers"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "What is a Gothic altarpiece?",
+        opciones: [
+            "A carpet hanging on the wall",
+            "A wooden structure with reliefs and paintings behind the altar",
+            "A small book of prayers"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "In Gothic painting, which genre became important among nobles and burghers?",
+        opciones: [
+            "Pure landscape",
+            "Portrait",
+            "Still life"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "multi",
+        texto: "Which feature is typical of Gothic painting?",
+        opciones: [
+            "Abundant use of intense colours and gold",
+            "Total absence of colour",
+            "Only black and white lines"
+        ],
+        correcta: 0
+    },
+    {
+        tipo: "multi",
+        texto: "Which painting technique was developed in Flanders in the 15th century?",
+        opciones: [
+            "Tempera painting on plaster",
+            "Oil painting technique",
+            "Black and white photography"
+        ],
+        correcta: 1
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the fantastic figures that served as water spouts.",
+        respuesta: "gargoyles"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the large wooden structure behind the altar.",
+        respuesta: "altarpiece"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the small decorative paintings in books.",
+        respuesta: "miniatures"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of the painting technique that uses colours mixed with oil.",
+        respuesta: "oil painting"
+    },
+    {
+        tipo: "corta",
+        texto: "Write the name of a Gothic painter such as the Italian mentioned in the unit.",
+        respuesta: "Giotto"
+    }
+];
+
+// -----------------------------
+// RANDOM ORDER
+// -----------------------------
+let orden = [...preguntas.keys()];
+
+function barajar(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+barajar(orden);
+
+let indice = 0; // position inside 'orden'
+let respuestasUsuario = new Array(preguntas.length).fill(null);
+
+function actualizarProgreso() {
+    const barra = document.getElementById("progress-bar");
+    const label = document.getElementById("progress-label");
+    const porcentaje = ((indice + 1) / preguntas.length) * 100;
+    barra.style.width = porcentaje + "%";
+    label.textContent = `Question ${indice + 1} of ${preguntas.length}`;
+}
+
+// normalize text (removes capitals and accents)
+function normalizarTexto(str) {
+    return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function renderPregunta() {
+    const cont = document.getElementById("question-container");
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    actualizarProgreso();
+
+    let html = `
+        <div class="question-text">
+            ${q.texto}
+        </div>
+    `;
+
+    if (q.tipo === "multi") {
+        html += `<div class="options">`;
+        const respGuardada = respuestasUsuario[idxPregunta];
+        q.opciones.forEach((op, iOp) => {
+            const checked = respGuardada === iOp ? "checked" : "";
+            html += `
+                <label class="option">
+                    <input type="radio" name="resp" value="${iOp}" ${checked}>
+                    <div class="option-text">
+                        ${op}
+                    </div>
+                </label>
+            `;
+        });
+        html += `</div>`;
+    } else {
+        const valor = respuestasUsuario[idxPregunta] ?? "";
+        html += `
+            <input
+                id="short-answer"
+                class="short-answer"
+                type="text"
+                value="${valor}"
+                placeholder="Write your answer"
+            >
+            <div class="hint">1–2 words are enough</div>
+        `;
+    }
+
+    html += `
+        <div class="nav-row">
+            <button class="btn btn-ghost" onclick="anterior()" ${indice === 0 ? "disabled" : ""}>
+                ◀ Back
+            </button>
+            <button class="btn btn-primary" onclick="siguiente()">
+                ${indice === preguntas.length - 1 ? "Finish test" : "Next ▶"}
+            </button>
+        </div>
+    `;
+
+    cont.innerHTML = html;
+}
+
+function guardarRespuestaActual() {
+    const idxPregunta = orden[indice];
+    const q = preguntas[idxPregunta];
+
+    if (q.tipo === "multi") {
+        const marcada = document.querySelector("input[name='resp']:checked");
+        if (!marcada) return false;
+        respuestasUsuario[idxPregunta] = parseInt(marcada.value);
+        return true;
+    } else {
+        const input = document.getElementById("short-answer");
+        if (!input) return false;
+        const valor = input.value.trim();
+        if (valor === "") return false;
+        respuestasUsuario[idxPregunta] = valor;
+        return true;
+    }
+}
+
+function siguiente() {
+    if (!guardarRespuestaActual()) {
+        return; // does not move on if not answered
+    }
+    indice++;
+    if (indice >= preguntas.length) {
+        mostrarResultados();
+    } else {
+        renderPregunta();
+    }
+}
+
+function anterior() {
+    if (indice === 0) return;
+    indice--;
+    renderPregunta();
+}
+
+function mostrarResultados() {
+    const testCard = document.getElementById("test-card");
+    const resultCard = document.getElementById("result-card");
+    const resultContent = document.getElementById("result-content");
+
+    testCard.classList.add("hidden");
+    resultCard.classList.remove("hidden");
+
+    let correctas = 0;
+    const fallos = [];
+
+    preguntas.forEach((q, idx) => {
+        const resp = respuestasUsuario[idx];
+        if (resp === null) {
+            fallos.push(q);
+            return;
+        }
+        if (q.tipo === "multi") {
+            if (resp === q.correcta) correctas++;
+            else fallos.push(q);
+        } else {
+            const esperado = normalizarTexto(q.respuesta);
+            const dado = normalizarTexto(String(resp));
+            if (dado === esperado) {
+                correctas++;
+            } else {
+                fallos.push(q);
+            }
+        }
+    });
+
+    const total = preguntas.length;
+    const errores = total - correctas;
+
+    let html = `
+        <h2>Test Results</h2>
+        <div class="summary">
+            ✅ Correct: <strong>${correctas}</strong><br>
+            ❌ Incorrect: <strong>${errores}</strong>
+        </div>
+    `;
+
+    if (fallos.length > 0) {
+        html += `<div class="summary" style="margin-top:10px;">
+            Questions you should review:
+        </div>
+        <ul class="list-fails">
+        `;
+        fallos.forEach(q => {
+            html += `
+                <li>
+                    ${q.texto}
+                </li>
+            `;
+        });
+        html += `</ul>`;
+    }
+
+    html += `
+        <div class="retry-row">
+            <button class="btn btn-primary" onclick="location.reload()">
+                🔁 Take the test again
+            </button>
+        </div>
+    `;
+
+    resultContent.innerHTML = html;
+}
+
+// Start
+renderPregunta();
+</script>
+</body>
+</html>
